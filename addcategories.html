@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Flipcard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card-3d { perspective: 1200px; }
+    .card-inner {
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+    .card-front, .card-back {
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    input, textarea {
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex flex-col items-center p-8">
+
+ 
+  <h1 class="text-4xl font-extrabold text-indigo-700 mb-8">✨ Create a Flipcard ✨</h1>
+
+
+  <form class="bg-white shadow-2xl rounded-2xl p-6 w-full max-w-md mb-12">
+    <div class="mb-4">
+      <label class="block font-semibold mb-2">Title</label>
+      <input type="text" placeholder="Enter card title" class="w-full p-3 rounded-lg focus:ring focus:ring-indigo-300">
+    </div>
+    <div class="mb-4">
+      <label class="block font-semibold mb-2">Front Image URL</label>
+      <input type="text" placeholder="Enter front image URL" class="w-full p-3 rounded-lg focus:ring focus:ring-indigo-300">
+    </div>
+    <div class="mb-4">
+      <label class="block font-semibold mb-2">Back Image URL</label>
+      <input type="text" placeholder="Enter back image URL" class="w-full p-3 rounded-lg focus:ring focus:ring-indigo-300">
+    </div>
+    <button type="button" class="w-full py-3 bg-indigo-600 text-white rounded-lg font-semibold">Create </button>
+  </form>
+
+  <div class="card-3d w-80 h-64">
+    <div class="card-inner relative w-full h-full hover:rotate-y-180 transition-transform duration-700">
+      
+     
+      <div class="card-front absolute inset-0 bg-white shadow-2xl flex flex-col items-center justify-center">
+        <h2 class="text-2xl font-bold text-indigo-600 mb-3">Demo Title</h2>
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/046/822/416/small_2x/open-book-with-turning-pages-cartoon-icon-on-white-background-vector.jpg" class="rounded-lg shadow">
+      </div>
+
+
+      <div class="card-back absolute inset-0 bg-indigo-600 text-white shadow-2xl flex flex-col items-center justify-center">
+        <h2 class="text-2xl font-bold mb-3">Back Side</h2>
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/046/822/416/small_2x/open-book-with-turning-pages-cartoon-icon-on-white-background-vector.jpg" class="rounded-lg shadow">
+      </div>
+
+    </div>
+  </div>
+<script>
+  
+    const card = document.getElementById('flipcard1');
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+    });
+  </script>
+</body>
+</html>
